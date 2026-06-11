@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SoulScent Clone | Luxury Fragrances</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            creme: '#FAF9F6',
+                            card: '#F4F3F0',
+                            gold: '#C5A059',
+                            dark: '#1A1A1A',
+                            muted: '#757575',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-sans">
+
+    <!-- Navigation -->
+    <nav class="w-full py-6 px-8 flex justify-between items-center nav-blur border-b border-gray-200">
+        <div class="font-serif text-2xl tracking-[0.3em] font-bold">
+            <a href="#" aria-label="Home">SOULSCENT</a>
+        </div>
+        <ul class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.2em]">
+            <li><a href="#">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="flex space-x-3 md:space-x-6 text-xs uppercase tracking-widest">
+            <a href="#" id="search-btn" class="hover:underline hidden md:inline">Search</a>
+            <a href="cart.html" class="hover:underline">Bag (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <!-- Search Panel -->
+    <div id="search-panel" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-start justify-center pt-20 px-4">
+            <div class="bg-gradient-to-br from-gray-900 to-gray-800 p-6 rounded-xl shadow-2xl border border-gray-700 w-full max-w-md">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif text-xl text-gray-100">Search Fragrances</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <div class="relative mb-4">
+                    <input type="text" id="search-input" placeholder="Search perfumes..." class="w-full bg-gray-700 text-gray-100 px-4 py-3 rounded-lg border border-gray-600 focus:border-gray-500 focus:outline-none">
+                    <svg class="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <div id="search-results" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+                <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+                        <source src="./assets/bottle.mp4" type="video/mp4">
+                        <!-- Fallback message shown if the browser can't play the video -->
+                        Your browser does not support the video tag.
+                </video>
+
+
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <div class="relative text-center text-white px-4" data-aos="fade-up">
+            <span class="block text-[10px] tracking-[0.5em] uppercase mb-6">Established 2026</span>
+            <h1 class="font-serif text-5xl md:text-8xl italic mb-8">Ethereal Moments</h1>
+            <p class="max-w-md mx-auto mb-10 opacity-90">
+                Fragrances designed to capture the soul of the modern minimalist.
+            </p>
+            <a href="#collection" class="border border-white px-10 py-4 uppercase tracking-[0.3em] hover:bg-white hover:text-black transition">
+                Explore the Essence
+            </a>
+        </div>
+    </header>
+
+    <!-- Collection Section (moved up) -->
+    <section id="collection" class="py-20 px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-20" data-aos="fade-up">
+            <h2 class="font-serif text-4xl mb-2">Shop By Category</h2>
+            <div class="text-sm uppercase tracking-widest mb-3">Find Your Perfect Match</div>
+            <div class="w-12 h-px bg-brand-gold mx-auto mb-4"></div>
+            <p class="text-brand-muted italic text-sm max-w-2xl mx-auto">Explore our curated collections designed for every individual. Discover the fragrance that speaks to your soul.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12">
+            <a href="man.html" class="block" data-aos="fade-up">
+                <div class="bg-brand-card p-8 mb-4 product-image-hover overflow-hidden border rounded">
+                    <img src="./assets/unisex.jpg" class="product-thumb" alt="Men's Fragrance">
+                </div>
+                <div class="text-center">
+                    <h3 class="font-serif text-xl">For Him</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-brand-muted">Bold • Spicy • Woody</p>
+                    <p class="my-4">Explore Men’s Scents</p>
+                    <div class="w-full py-3 border uppercase tracking-widest hover:bg-brand-dark hover:text-white transition">Shop Men</div>
+                </div>
+            </a>
+
+            <a href="woman.html" class="block" data-aos="fade-up">
+                <div class="bg-brand-card p-8 mb-4 product-image-hover overflow-hidden border rounded">
+                    <img src="./assets/unisex.jpg" class="product-thumb" alt="Women's Fragrance">
+                </div>
+                <div class="text-center">
+                    <h3 class="font-serif text-xl">For Her</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-brand-muted">Floral • Fresh • Elegant</p>
+                    <p class="my-4">Explore Women’s Scents</p>
+                    <div class="w-full py-3 border uppercase tracking-widest hover:bg-brand-dark hover:text-white transition">Shop Women</div>
+                </div>
+            </a>
+
+            <a href="unisex.html" class="block" data-aos="fade-up">
+                <div class="bg-brand-card p-8 mb-4 product-image-hover overflow-hidden border rounded">
+                    <img src="./assets/unisex.jpg" class="product-thumb" alt="Unisex Fragrance">
+                </div>
+                <div class="text-center">
+                    <h3 class="font-serif text-xl">Unisex</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-brand-muted">Citrus • Woody • Light</p>
+                    <p class="my-4">Explore Unisex Scents</p>
+                    <div class="w-full py-3 border uppercase tracking-widest hover:bg-brand-dark hover:text-white transition">Shop Unisex</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Signature Collection (moved down) -->
+    <section id="signature-collection" class="signature-section px-8 max-w-7xl mx-auto" data-aos="fade-up">
+        <div class="text-center mb-12">
+            <h2 class="font-serif text-4xl mb-4">The Collection — Signature Fragrances</h2>
+            <div class="w-12 h-px bg-brand-gold mx-auto mb-4"></div>
+            <p class="text-brand-muted italic text-sm max-w-2xl mx-auto">Curated small-batch scents that define our house — distilled with rare accords and bottled with intention. Explore three of our signature compositions below.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="signature-card bg-brand-card p-6">
+                <div class="mb-4 overflow-hidden rounded">
+                    <img src="./assets/unisex.jpg" alt="Midnight Bloom">
+                </div>
+                <h3 class="font-serif text-xl mb-1">Midnight Bloom</h3>
+                <p class="text-sm text-brand-muted mb-4">Rose • Oud • Sandalwood</p>
+                <div class="signature-meta">
+                    <div class="text-lg font-semibold">₹12,180</div>
+                    <button class="add-to-cart bg-brand-dark text-brand-creme px-4 py-2 rounded uppercase text-xs" data-id="midnight-bloom" data-name="Midnight Bloom" data-price="12180.00" data-image="./assets/unisex.jpg">Add to Bag</button>
+                </div>
+            </div>
+
+            <div class="signature-card bg-brand-card p-6">
+                <div class="mb-4 overflow-hidden rounded">
+                    <img src="./assets/unisex.jpg" alt="Dawn Petal">
+                </div>
+                <h3 class="font-serif text-xl mb-1">Dawn Petal</h3>
+                <p class="text-sm text-brand-muted mb-4">Peony • Jasmine • Vanilla</p>
+                <div class="signature-meta">
+                    <div class="text-lg font-semibold">₹11,928</div>
+                    <button class="add-to-cart bg-brand-dark text-brand-creme px-4 py-2 rounded uppercase text-xs" data-id="dawn-petal" data-name="Dawn Petal" data-price="11928.00" data-image="./assets/unisex.jpg">Add to Bag</button>
+                </div>
+            </div>
+
+            <div class="signature-card bg-brand-card p-6">
+                <div class="mb-4 overflow-hidden rounded">
+                    <img src="./assets/unisex.jpg" alt="Cedar Valley">
+                </div>
+                <h3 class="font-serif text-xl mb-1">Cedar Valley</h3>
+                <p class="text-sm text-brand-muted mb-4">Cedar • Grapefruit • Tea</p>
+                <div class="signature-meta">
+                    <div class="text-lg font-semibold">₹11,760</div>
+                    <button class="add-to-cart bg-brand-dark text-brand-creme px-4 py-2 rounded uppercase text-xs" data-id="cedar-valley" data-name="Cedar Valley" data-price="11760.00" data-image="./assets/unisex.jpg">Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-20">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-sm">
+                <div>
+                    <div class="font-serif tracking-[0.4em] text-2xl mb-4">SOULSCENT</div>
+                    <p class="text-[12px] opacity-70">Handcrafted luxury fragrances rooted in simplicity and intention. Founded 2026.</p>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Shop</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#collection" class="hover:underline">Collection</a></li>
+                        <li><a href="#" class="hover:underline">New Arrivals</a></li>
+                        <li><a href="#" class="hover:underline">Best Sellers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Company</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#story" class="hover:underline">Our Story</a></li>
+                        <li><a href="#" class="hover:underline">Press</a></li>
+                        <li><a href="#" class="hover:underline">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Support</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#contact" class="hover:underline">Contact</a></li>
+                        <li><a href="#" class="hover:underline">FAQ</a></li>
+                        <li><a href="#" class="hover:underline">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between text-[10px] uppercase opacity-60">
+                <p>© 2026 SoulScent Fragrances</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:underline">Instagram</a>
+                    <a href="#" class="hover:underline">Facebook</a>
+                    <a href="#" class="hover:underline">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

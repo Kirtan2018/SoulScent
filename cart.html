@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart | SoulScent</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-sans min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="w-full py-4 px-4 md:py-6 md:px-8 flex justify-between items-center nav-blur border-b border-gray-200 bg-white/10">
+        <div class="font-serif text-xl md:text-2xl tracking-[0.3em] font-bold">
+            <a href="index.html" aria-label="Home">SOULSCENT</a>
+        </div>
+        <ul class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.2em]">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="flex space-x-3 md:space-x-6 text-xs uppercase tracking-widest">
+            <a href="#" id="search-btn" class="hover:underline hidden md:inline">Search</a>
+            <a href="cart.html" class="hover:underline">Bag (0)</a>
+        </div>
+    </nav>
+
+    <!-- Search Panel -->
+    <div id="search-panel" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-start justify-center pt-20 px-4">
+            <div class="bg-gradient-to-br from-gray-900 to-gray-800 p-6 rounded-xl shadow-2xl border border-gray-700 w-full max-w-md">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif text-xl text-gray-100">Search Fragrances</h3>
+                    <button id="close-search" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+                </div>
+                <div class="relative mb-4">
+                    <input type="text" id="search-input" placeholder="Search perfumes..." class="w-full bg-gray-700 text-gray-100 px-4 py-3 rounded-lg border border-gray-600 focus:border-gray-500 focus:outline-none">
+                    <svg class="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <div id="search-results" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="pt-6 md:pt-12 pb-12 md:pb-20 max-w-5xl mx-auto px-4 md:px-6">
+        <h1 class="font-serif text-3xl md:text-4xl mb-4 md:mb-6">Your Bag</h1>
+
+        <!-- Empty state -->
+        <div id="cart-empty" class="bg-gradient-to-br from-gray-900 to-gray-800 p-6 md:p-12 rounded-lg shadow-xl text-center border border-gray-700">
+            <div class="mb-4 md:mb-6">
+                <svg class="w-12 h-12 md:w-16 md:h-16 mx-auto text-gray-400 mb-3 md:mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+            </div>
+            <p class="text-lg md:text-xl mb-3 md:mb-4 text-gray-100">Your bag is currently empty.</p>
+            <p class="text-gray-300 mb-6 md:mb-8 text-sm md:text-base">Add items from our collection to see them here.</p>
+            <a href="index.html#collection" class="inline-block bg-gray-700 hover:bg-gray-600 text-gray-100 px-6 md:px-8 py-3 md:py-4 rounded-lg uppercase tracking-widest font-medium transition-all duration-300 transform hover:scale-105 border border-gray-600 text-sm md:text-base">Continue Shopping</a>
+        </div>
+
+        <!-- Rendered cart items -->
+        <div id="cart-container" class="mt-6 md:mt-12"></div>
+    </main>
+
+    <!-- Footer (simple) -->
+    <footer class="bg-brand-dark text-white py-8 md:py-12 mt-8 md:mt-12">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 text-center text-[10px] uppercase opacity-60">© 2026 SoulScent Fragrances</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

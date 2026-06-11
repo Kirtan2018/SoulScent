@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product | SoulScent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans">
+    <nav class="w-full py-6 px-8 flex justify-between items-center nav-blur border-b bg-white/10">
+        <div class="font-serif text-2xl tracking-[0.3em] font-bold"><a href="index.html">SOULSCENT</a></div>
+        <div class="flex space-x-6 text-xs uppercase tracking-widest">
+            <a href="index.html">Home</a>
+            <a href="cart.html">Bag (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main class="pt-12 max-w-6xl mx-auto px-6">
+        <div id="product-root"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-20">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-sm">
+                <div>
+                    <div class="font-serif tracking-[0.4em] text-2xl mb-4">SOULSCENT</div>
+                    <p class="text-[12px] opacity-70">Handcrafted luxury fragrances rooted in simplicity and intention. Founded 2026.</p>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Shop</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#collection" class="hover:underline">Collection</a></li>
+                        <li><a href="#" class="hover:underline">New Arrivals</a></li>
+                        <li><a href="#" class="hover:underline">Best Sellers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Company</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#story" class="hover:underline">Our Story</a></li>
+                        <li><a href="#" class="hover:underline">Press</a></li>
+                        <li><a href="#" class="hover:underline">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Support</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#contact" class="hover:underline">Contact</a></li>
+                        <li><a href="#" class="hover:underline">FAQ</a></li>
+                        <li><a href="#" class="hover:underline">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between text-[10px] uppercase opacity-60">
+                <p>© 2026 SoulScent Fragrances</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:underline">Instagram</a>
+                    <a href="#" class="hover:underline">Facebook</a>
+                    <a href="#" class="hover:underline">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

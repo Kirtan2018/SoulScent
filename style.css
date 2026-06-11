@@ -1,0 +1,381 @@
+body {
+    background-color: #FAF9F6;
+    color: #1A1A1A;
+    overflow-x: hidden;
+}
+
+.hero-gradient {
+    background: linear-gradient(
+        to bottom,
+        rgba(26, 26, 26, 0.1),
+        rgba(26, 26, 26, 0.4)
+    );
+}
+
+.nav-blur {
+    backdrop-filter: blur(10px);
+    background: rgba(250, 249, 246, 0.8);
+}
+
+.product-image-hover img {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-image-hover:hover img {
+    transform: scale(1.06);
+}
+.product-image-hover {
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.product-image-hover img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .product-image-hover { height: 360px; }
+}
+
+@media (max-width: 640px) {
+    .product-image-hover { height: 220px; }
+}
+
+/* Collection card alignment */
+#collection .grid > a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+#collection .grid {
+    align-items: stretch;
+}
+
+#collection .grid > a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    align-items: stretch;
+}
+
+/* ensure the text block fills available space and pushes CTA to the bottom */
+#collection .grid > a > div:last-child {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* make CTA area stick to bottom */
+#collection .grid > a > div:last-child > div:last-child {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+}
+
+/* Make collection images a consistent visual area */
+#collection .product-thumb {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    border-radius: 0.5rem;
+}
+.button-primary {
+    background-color: #1A1A1A;
+    color: #FAF9F6;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Footer tweaks */
+.footer-columns h4 {
+    letter-spacing: 0.08em;
+}
+
+/* Footer equal height cards */
+footer .grid {
+    align-items: stretch;
+}
+
+footer .grid > div {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Cart styles */
+.cart-item { 
+    display: flex; 
+    gap: 1.5rem; 
+    align-items: center; 
+}
+.cart-item img { 
+    width: 120px; 
+    height: 120px; 
+    object-fit: cover; 
+    border-radius: 12px;
+    border: 2px solid rgba(197, 160, 89, 0.3);
+}
+.cart-summary { 
+    margin-top: 2rem; 
+}
+
+/* Mobile-first responsive improvements */
+@media (max-width: 768px) {
+    .cart-item { 
+        flex-direction: column; 
+        align-items: center;
+        text-align: center;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .cart-item img { 
+        width: 100%; 
+        max-width: 200px;
+        height: 200px; 
+        align-self: center;
+    }
+    .cart-item > div:last-child {
+        align-self: center;
+        text-align: center;
+        width: 100%;
+    }
+    .cart-item .flex {
+        justify-content: center;
+    }
+    
+    /* Mobile navigation improvements */
+    nav {
+        padding: 1rem;
+    }
+    
+    /* Mobile typography */
+    .font-serif {
+        line-height: 1.2;
+    }
+    
+    /* Mobile buttons */
+    .add-to-cart, .button-primary, .remove-from-cart {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+    
+    /* Mobile quantity controls */
+    .cart-item .flex.items-center {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    /* Mobile spacing */
+    .signature-section { 
+        padding: 1rem;
+    }
+    
+    .grid {
+        gap: 1rem;
+    }
+    
+    /* Mobile hero adjustments */
+    header.h-screen {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    /* Mobile product cards */
+    .bg-brand-card {
+        padding: 1rem;
+    }
+    
+    /* Mobile footer */
+    footer {
+        padding: 2rem 1rem;
+    }
+    
+    /* Touch-friendly interactions */
+    button, a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Utility */
+.muted { opacity: 0.7; }
+
+/* Smooth scrolling for in-page anchors */
+html { scroll-behavior: smooth; }
+
+/* Click feedback for nav/buttons */
+.click-feedback { transition: transform 0.12s ease, opacity 0.12s ease; }
+.click-feedback--active { transform: scale(0.96); opacity: 0.9; }
+
+/* Add comfortable spacing between page content and footer */
+main { margin-bottom: 6rem; }
+
+/* Signature Collection styles */
+.signature-section { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.signature-card { transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease; border-radius: 0.5rem; }
+.signature-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(23, 23, 23, 0.08); }
+.signature-card img { width: 100%; height: 260px; object-fit: cover; display: block; border-radius: 0.5rem; }
+.signature-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+@media (min-width: 1024px) {
+    .signature-card img { height: 260px; }
+}
+
+/* make signature cards equal-height and align meta at bottom */
+.signature-section .signature-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 420px;
+}
+.signature-section .signature-card > .signature-meta { margin-top: auto; }
+
+/* use same gap as collection for visual rhythm */
+.signature-section .grid { gap: 2rem; }
+
+/* Force grid rows to match so signature cards are equal height */
+.signature-section .grid {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+
+/* Ensure each signature-card fills its grid row and its content stacks correctly */
+.signature-section .grid > .signature-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Make header/body of card not shrink so meta can stick to bottom */
+.signature-section .signature-card h3,
+.signature-section .signature-card p { flex: none; }
+
+/* Consistent image container height */
+.signature-section .signature-card > div:first-child {
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .signature-section .signature-card { min-height: 380px; }
+    .signature-section .signature-card > div:first-child { height: 220px; }
+}
+
+/* Slightly larger, elegant headings for signature/collection */
+.signature-section h2, #collection h2 { font-size: 2.5rem; letter-spacing: 0.02em; }
+
+/* Ensure serif font is applied to headings for an elegant look */
+.font-serif { font-family: 'Cormorant Garamond', serif; }
+
+/* Responsive improvements for mobile */
+/* Make product and signature images scale naturally */
+.product-thumb, .bg-brand-card img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    display: block;
+}
+
+/* Stack signature meta on small screens and make buttons touch-friendly */
+.signature-meta { gap: 1rem; }
+@media (max-width: 768px) {
+    .signature-meta { flex-direction: column; align-items: flex-start; }
+    .signature-card img { height: auto; }
+    .add-to-cart, .button-primary { width: 100% !important; display: block; padding: 12px 14px; }
+    .product-image-hover { height: auto; }
+    header.h-screen { height: 60vh; }
+    /* increase tappable area for nav links */
+    nav a { padding: 10px 6px; }
+}
+
+/* Ensure product grids have comfortable gaps on mobile */
+@media (max-width: 640px) {
+    .grid { gap: 1rem !important; }
+    .signature-section { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Improve focus/hover visibility on small devices */
+button:focus, a:focus { outline: 2px solid rgba(197,160,89,0.18); outline-offset: 3px; }
+
+/* Animated underline for header/nav links */
+nav a {
+    position: relative;
+    display: inline-block;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 220ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease;
+    opacity: 0.95;
+}
+nav a:hover::after,
+nav a:focus::after {
+    transform: translateX(-50%) scaleX(1);
+}
+nav a:focus { outline: none; }
+
+/* Dark aesthetic overrides */
+body {
+    background-color: #0B0B0B;
+    color: #FAF9F6;
+}
+
+.nav-blur {
+    backdrop-filter: blur(6px);
+    background: rgba(11,11,11,0.55);
+    border-bottom-color: rgba(255,255,255,0.04);
+}
+
+nav a, .nav-blur a { color: #FAF9F6; }
+nav a:hover { color: #C5A059; }
+nav a::after { background: #C5A059; }
+
+/* Cards and product areas */
+.bg-brand-card { background-color: #111214 !important; color: #EDE7DF; border: 1px solid rgba(255,255,255,0.03); }
+.product-image-hover { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12)); }
+.product-image-hover img, .signature-card img { filter: contrast(1.03) saturate(0.95) brightness(0.95); }
+.signature-card { background: linear-gradient(180deg, #0f0f10, #131313); border: 1px solid rgba(255,255,255,0.03); }
+
+/* Buttons with gold accent */
+.button-primary { background-color: transparent; color: #C5A059; border: 1px solid rgba(197,160,89,0.18); }
+.button-primary:hover { background-color: #C5A059; color: #0B0B0B; }
+.add-to-cart, .add-to-cart:focus { background: transparent; color: #C5A059; border: 1px solid rgba(197,160,89,0.2); }
+.add-to-cart:hover { background: #C5A059; color: #0B0B0B; }
+
+/* Footer darker and subtle */
+footer { background: #070707; color: #EAE3DA; }
+footer a { color: #EAE3DA; }
+footer .font-serif { color: #F8F3EE; }
+
+/* Subtle elevation for product cards */
+.bg-brand-card, .signature-card { box-shadow: 0 8px 30px rgba(2,6,23,0.6); }
+
+/* Small responsive tweak to tighten section gaps */
+@media (max-width: 768px) {
+    .signature-section { padding-top: 1rem; padding-bottom: 1.25rem; }
+}

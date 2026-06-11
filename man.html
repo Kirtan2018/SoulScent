@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Men's Collection | SoulScent</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config (brand colors + fonts) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            creme: '#FAF9F6',
+                            card: '#F4F3F0',
+                            gold: '#C5A059',
+                            dark: '#1A1A1A',
+                            muted: '#757575',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- AOS CSS (optional) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans">
+
+    <!-- Navigation (same as homepage) -->
+    <nav class="w-full py-6 px-8 flex justify-between items-center nav-blur border-b border-gray-200">
+        <div class="font-serif text-2xl tracking-[0.3em] font-bold">
+            <a href="index.html" aria-label="Home">SOULSCENT</a>
+        </div>
+        <ul class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.2em]">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="flex space-x-6 text-xs uppercase tracking-widest">
+            <a href="#" class="hover:underline">Search</a>
+            <a href="cart.html" class="hover:underline">Bag (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+        <!-- Hero banner for Men -->
+        <header class="relative h-56 md:h-96 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-[url('./assets/unisex.jpg')] bg-center bg-cover"></div>
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="relative text-center px-4">
+            <h1 class="font-serif text-4xl md:text-6xl text-white">For Him</h1>
+            <p class="mt-2 text-white/90 uppercase tracking-widest text-xs">Bold • Spicy • Woody</p>
+        </div>
+    </header>
+
+    <main class="pt-12 max-w-6xl mx-auto px-6">
+        <h1 class="font-serif text-4xl mb-6">Men's Collection</h1>
+        <p class="mb-8 text-brand-muted">Carefully curated fragrances with depth and character.</p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-brand-card p-6 rounded">
+                <a href="product.html?id=midnight-bloom">
+                    <div class="product-image-hover overflow-hidden rounded mb-4">
+                        <img src="./assets/unisex.jpg" class="product-thumb" alt="Midnight Bloom">
+                    </div>
+                </a>
+                <a href="product.html?id=midnight-bloom" class="block"><h3 class="font-serif text-xl">Midnight Bloom</h3></a>
+                <p class="text-sm text-brand-muted">Rose • Oud • Sandalwood</p>
+                <p class="mt-4">₹12,180</p>
+                <button class="w-full mt-4 py-3 border uppercase tracking-widest add-to-cart" data-id="midnight-bloom" data-name="Midnight Bloom" data-price="12180.00" data-image="./assets/unisex.jpg">Add to Bag</button>
+            </div>
+            <div class="bg-brand-card p-6 rounded">
+                <a href="product.html?id=nocturne-wood">
+                    <div class="product-image-hover overflow-hidden rounded mb-4">
+                        <img src="./assets/unisex.jpg" class="product-thumb" alt="Nocturne Wood">
+                    </div>
+                </a>
+                <a href="product.html?id=nocturne-wood" class="block"><h3 class="font-serif text-xl">Nocturne Wood</h3></a>
+                <p class="text-sm text-brand-muted">Amber • Cedar • Leather</p>
+                <p class="mt-4">₹13,020</p>
+                <button class="w-full mt-4 py-3 border uppercase tracking-widest add-to-cart" data-id="nocturne-wood" data-name="Nocturne Wood" data-price="13020.00" data-image="./assets/unisex.jpg">Add to Bag</button>
+            </div>
+            <div class="bg-brand-card p-6 rounded">
+                <a href="product.html?id=citrus-court">
+                    <div class="product-image-hover overflow-hidden rounded mb-4">
+                        <img src="./assets/unisex.jpg" class="product-thumb" alt="Citrus Court">
+                    </div>
+                </a>
+                <a href="product.html?id=citrus-court" class="block"><h3 class="font-serif text-xl">Citrus Court</h3></a>
+                <p class="text-sm text-brand-muted">Bergamot • Vetiver • Musk</p>
+                <p class="mt-4">₹11,340</p>
+                <button class="w-full mt-4 py-3 border uppercase tracking-widest add-to-cart" data-id="citrus-court" data-name="Citrus Court" data-price="11340.00" data-image="./assets/unisex.jpg">Add to Bag</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-20">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-sm">
+                <div>
+                    <div class="font-serif tracking-[0.4em] text-2xl mb-4">SOULSCENT</div>
+                    <p class="text-[12px] opacity-70">Handcrafted luxury fragrances rooted in simplicity and intention. Founded 2026.</p>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Shop</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#collection" class="hover:underline">Collection</a></li>
+                        <li><a href="#" class="hover:underline">New Arrivals</a></li>
+                        <li><a href="#" class="hover:underline">Best Sellers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Company</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#story" class="hover:underline">Our Story</a></li>
+                        <li><a href="#" class="hover:underline">Press</a></li>
+                        <li><a href="#" class="hover:underline">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs mb-3 tracking-widest">Support</h4>
+                    <ul class="space-y-2 opacity-90">
+                        <li><a href="#contact" class="hover:underline">Contact</a></li>
+                        <li><a href="#" class="hover:underline">FAQ</a></li>
+                        <li><a href="#" class="hover:underline">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between text-[10px] uppercase opacity-60">
+                <p>© 2026 SoulScent Fragrances</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:underline">Instagram</a>
+                    <a href="#" class="hover:underline">Facebook</a>
+                    <a href="#" class="hover:underline">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
